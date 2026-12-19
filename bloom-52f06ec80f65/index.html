@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#120d1a">
+<meta name="description" content="有一场樱花雨，想和你一起看。">
+<title>喜欢你的每一面</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <path id="petal" d="M0 1C-4.2-2-7-10-1.7-11.4L0-9.6 1.7-11.4C7-10 4.2-2 0 1Z"/>
+  <g id="bloom" fill="currentColor" stroke="none">
+   <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+   <circle r="1.9" fill="#bc5378"/>
+  </g>
+  <g id="close"><path d="m6 6 12 12M18 6 6 18"/></g>
+ </defs>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="card">
+ <header>
+  <div class="sprig"><i></i><svg viewBox="-13 -13 26 26"><use href="#bloom"/></svg><i></i></div>
+  <h1>喜欢你的每一面</h1>
+  <p>和你在一起，连平常的日子都想拍下来。</p>
+ </header>
+ <section id="stage" aria-label="可以转动的双层照片魔方">
+  <div id="scene"><div id="inner"></div><div id="outer"></div></div>
+ </section>
+ <footer>
+  <p id="hint">左右滑动旋转<span>·</span>轻点照片看大图</p>
+  <nav aria-label="照片墙">
+   <button class="circle" id="pause" aria-label="暂停旋转"><svg viewBox="0 0 24 24"><path id="transport" d="M8 5v14M16 5v14" stroke-width="2.7"/></svg></button>
+   <button id="spread" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path id="layout" d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><path d="M12 16s-4.6-2.8-4.6-5.5c0-2.5 3-3 4.6-.7 1.6-2.3 4.6-1.8 4.6.7C16.6 13.2 12 16 12 16Z" stroke="none" fill="currentColor"/></svg>
+    <span>展开照片</span>
+   </button>
+   <button id="album" class="circle" aria-label="查看全部照片"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.3" height="7.3" rx="1.8"/><rect x="13.7" y="3" width="7.3" height="7.3" rx="1.8"/><rect x="3" y="13.7" width="7.3" height="7.3" rx="1.8"/><rect x="13.7" y="13.7" width="7.3" height="7.3" rx="1.8"/></svg></button>
+  </nav>
+ </footer>
+</main>
+<aside id="gate" role="status">
+ <svg viewBox="-13 -13 26 26"><use href="#bloom"/></svg>
+ <p>正在打开相册…</p>
+ <form hidden><input autocomplete="off" type="password" aria-label="完整链接或密钥" placeholder="粘贴完整链接或密钥" required><button>打开相册</button></form>
+ <button hidden id="retry">重新加载</button>
+</aside>
+<section id="modal" role="dialog" aria-modal="true" aria-label="相册" hidden>
+ <div id="top"><strong>我们的相册</strong><button class="circle" id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
+ <div id="grid"></div>
+ <div id="viewer" hidden>
+  <div id="frame"><img alt="" draggable="false"></div>
+  <div class="pages"><button id="prev">上一张</button><span aria-live="polite"></span><button id="next">下一张</button></div>
+ </div>
+</section>
+<noscript>请用启用 JavaScript 的浏览器打开相册。</noscript>
+<script src="main.js"></script>
+</body>
+</html>
